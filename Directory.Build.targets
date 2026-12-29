@@ -1,0 +1,60 @@
+<Project>
+  <Target Name="GenerateModInfo" BeforeTargets="BeforeCompile;CoreCompile">
+    <PropertyGroup>
+      <_ModInfoPath>$(IntermediateOutputPath)ModInfo.g.cs</_ModInfoPath>
+      <_ModInfoText><![CDATA[
+namespace $(RootNamespace)
+{
+    internal static class ModInfo
+    {
+        public const string ModGuid = "$(ModGuid)"%3B
+        public const string Name = "$(Product)"%3B
+        public const string Author = "$(Authors)"%3B
+        public const string Version = "$(Version)"%3B
+        public const string Url = "$(Company)"%3B
+    }
+}
+]]></_ModInfoText>
+    </PropertyGroup>
+
+    <WriteLinesToFile File="$(_ModInfoPath)" Lines="$(_ModInfoText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+
+    <ItemGroup>
+      <Compile Include="$(_ModInfoPath)" />
+      <FileWrites Include="$(_ModInfoPath)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_ResolveModLayout">
+    <PropertyGroup>
+      <_IsServerMod Condition="'%(PackageReference.Identity)' == 'SPTushonka.Server.Core' Or '%(PackageReference.Identity)' == 'SPTarkov.Server.Core'">true</_IsServerMod>
+      <_ModLayout Condition="'$(_IsServerMod)' == 'true'">SPT_Runtime/user/mods/$(ModFolder)</_ModLayout>
+      <_ModLayout Condition="'$(_IsServerMod)' != 'true'">BepInEx/plugins/$(ModFolder)</_ModLayout>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_ModAssets Include="$(MSBuildProjectDirectory)/Assets/**/*" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="Deploy" DependsOnTargets="Build;_ResolveModLayout">
+    <Error Condition="!Exists('$(SPTPath)\BepInEx\interop\Assembly-CSharp.dll')" Text="SPTPath '$(SPTPath)' is not an SPT 5.0 installation that was started once. Set it in Directory.Build.local.props." />
+
+    <PropertyGroup>
+      <_ModDir>$([MSBuild]::NormalizeDirectory('$(SPTPath)', '$(_ModLayout)'))</_ModDir>
+    </PropertyGroup>
+
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(_ModDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_ModAssets)" DestinationFiles="@(_ModAssets->'$(_ModDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to $(_ModDir)" />
+  </Target>
+
+  <Target Name="StageRelease" AfterTargets="Build" DependsOnTargets="_ResolveModLayout" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <_StageDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', 'dist', '$(_ModLayout)'))</_StageDir>
+    </PropertyGroup>
+
+    <Copy SourceFiles="$(TargetPath);$(MSBuildThisFileDirectory)LICENSE" DestinationFolder="$(_StageDir)" />
+    <Copy SourceFiles="@(_ModAssets)" DestinationFiles="@(_ModAssets->'$(_StageDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>

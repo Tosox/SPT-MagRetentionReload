@@ -1,5 +1,8 @@
 ﻿# Changelog
 
+## v1.4.0
+* Compatibility update for SPT 5.0
+
 ## v1.3.1
 * Addons can now hook into where the old magazine is placed
 

@@ -1,8 +1,9 @@
 ﻿# Mag Retention Reload
 
-[![Total Downloads](https://img.shields.io/github/downloads/Tosox/SPT-MagRetentionReload/total.svg?label=Downloads%20(All%20Time))](https://github.com/Tosox/SPT-MagRetentionReload/releases) [![Latest Release Downloads](https://img.shields.io/github/downloads/Tosox/SPT-MagRetentionReload/latest/total.svg?label=Downloads%20(Latest%20Release))](https://github.com/Tosox/SPT-MagRetentionReload/releases/latest)
+[![Total Downloads](https://img.shields.io/github/downloads/Tosox/SPT-MagRetentionReload/total.svg?label=Downloads%20(All%20Time))](https://github.com/Tosox/SPT-MagRetentionReload/releases)
+[![Latest Release Downloads](https://img.shields.io/github/downloads/Tosox/SPT-MagRetentionReload/latest/total.svg?label=Downloads%20(Latest%20Release))](https://github.com/Tosox/SPT-MagRetentionReload/releases/latest)
 
-> **UI Fixes** by **Tyfon** has a mag retention feature as well. This mod keeps it simple and adds no reload time penalty.
+> **UI Fixes** by **Tyfon** has a mag retention feature as well. This mod uses the game's normal reload, so animations, reload times and aiming while reloading work as usual.
 > If you run both, this one takes over. Unticking `Enabled` hands the feature straight back to **UI Fixes**.
 
 ## 📜 Description
@@ -34,11 +35,6 @@
 ## 🤝 Fika
 
 When playing with **Fika**, every client in the raid, **including the headless client**, should run the same version of this mod, otherwise you will run into syncing issues.
-Hosts can enforce this by adding the plugin GUID to `client.mods.required` in the Fika server config, so mismatched clients are rejected when joining instead of silently desyncing:
-
-```jsonc
-"required": [ "de.tosox.magretentionreload" ]
-```
 
 ## 📝 Changelog
 
@@ -55,4 +51,4 @@ You can check out the latest changes in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.

@@ -2,12 +2,11 @@ using Diz.LanguageExtensions;
 using EFT;
 using EFT.InventoryLogic;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Collections.Generic;
 using System.Reflection;
 using Tosox.MagRetentionReload.Helpers;
-using Tosox.MagRetentionReload.State;
-using Tosox.MagRetentionReload.Sync;
+using Tosox.MagRetentionReload.Retention;
 
 namespace Tosox.MagRetentionReload.Patches
 {
@@ -66,7 +65,7 @@ namespace Tosox.MagRetentionReload.Patches
             if (RetainedMagazines.Operations.TryGetValue(cmd, out _))
                 return;
 
-            if (!(cmd.RemoveOldMagResult.Item is Magazine oldMag))
+            if (cmd.RemoveOldMagResult.Item is not Magazine oldMag)
                 return;
 
             var operations = new List<IOperationResult>();

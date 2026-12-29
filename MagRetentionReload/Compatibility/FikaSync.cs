@@ -1,16 +1,15 @@
-﻿using Comfort.Common;
-using EFT;
+﻿using EFT;
 using EFT.Communications;
+using Fika.Core.Main.Utils;
 using Fika.Core.Modding;
 using Fika.Core.Modding.Events;
-using Fika.Core.Networking;
 using Fika.Core.Networking.LiteNetLib;
 using System;
 using System.Runtime.CompilerServices;
 using Tosox.MagRetentionReload.Net;
-using Tosox.MagRetentionReload.Sync;
+using Tosox.MagRetentionReload.Retention;
 
-namespace Tosox.MagRetentionReload.Fika
+namespace Tosox.MagRetentionReload.Compatibility
 {
     internal static class FikaSync
     {
@@ -59,7 +58,7 @@ namespace Tosox.MagRetentionReload.Fika
         // Sent before Fika's reload over the same ordered channel, so it always arrives first
         private static void SendRetention(string profileId, string magazineId)
         {
-            var manager = Singleton<IFikaNetworkManager>.Instance;
+            var manager = FikaGlobals.NetworkManager;
             if (manager == null)
                 return;
 

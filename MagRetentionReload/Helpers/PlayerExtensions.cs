@@ -8,7 +8,7 @@ namespace Tosox.MagRetentionReload.Helpers
 {
     internal static class PlayerExtensions
     {
-        private static readonly Dictionary<Type, FieldInfo> ObservedAiFields = new Dictionary<Type, FieldInfo>();
+        private static readonly Dictionary<Type, FieldInfo> ObservedAiFields = [];
 
         internal static Player GetPlayer(this ItemController itemController)
         {

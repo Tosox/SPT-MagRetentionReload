@@ -1,20 +1,18 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
-    <OutputType>Library</OutputType>
-    <Nullable>disable</Nullable>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <DebugType>embedded</DebugType>
     <RootNamespace>Tosox.MagRetentionReload.Net</RootNamespace>
     <AssemblyName>Tosox.MagRetentionReload.Net</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <Configurations>Debug;Release</Configurations>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>$(Product) - Fika packets</AssemblyTitle>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Compile Include="..\MagRetentionReload\ModInfo.cs" Link="ModInfo.cs" />
-  </ItemGroup>
 
   <ItemGroup>
     <Reference Include="Fika.Core" HintPath="..\References\Fika.Core.dll" Private="false" />
   </ItemGroup>
+
+  <Import Project="..\Stubs\MinRef.props" />
 </Project>

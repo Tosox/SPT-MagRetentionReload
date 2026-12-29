@@ -2,10 +2,10 @@ using EFT;
 using EFT.Communications;
 using EFT.InventoryLogic;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 using Tosox.MagRetentionReload.Configuration;
-using Tosox.MagRetentionReload.State;
+using Tosox.MagRetentionReload.Retention;
 
 namespace Tosox.MagRetentionReload.Patches
 {

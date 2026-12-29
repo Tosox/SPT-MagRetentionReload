@@ -1,14 +1,16 @@
-using Diz.LanguageExtensions;
 using EFT.InventoryLogic;
+using SPTushonka.Reflection.Il2Cpp;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
-namespace Tosox.MagRetentionReload.Helpers
+namespace Tosox.MagRetentionReload.Retention
 {
     internal static class RetentionPlacement
     {
         // Addons may patch this. Add every inventory change to operations in order, and keep it
         // deterministic, since every Fika client runs it
+        [MethodImpl(MethodImplOptions.NoInlining)]
         internal static bool Stow(
             Magazine oldMagazine, Magazine newMagazine, ItemAddress freedSlot, ItemController itemController,
             List<IOperationResult> operations)
@@ -39,6 +41,7 @@ namespace Tosox.MagRetentionReload.Helpers
             if (equipment != null)
             {
                 foreach (var grid in equipment.GetPrioritizedGridsForUnloadedObject(false)
+                    .ToManagedList()
                     .OrderBy(grid => grid.GridWidth * grid.GridHeight))
                 {
                     var freeSpace = grid.FindLocationForItem(oldMagazine);

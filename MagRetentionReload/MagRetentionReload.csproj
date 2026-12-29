@@ -1,30 +1,29 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
-    <OutputType>Library</OutputType>
-    <Nullable>disable</Nullable>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <DebugType>embedded</DebugType>
     <RootNamespace>Tosox.MagRetentionReload</RootNamespace>
     <AssemblyName>Tosox.MagRetentionReload</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <Configurations>Debug;Release</Configurations>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>$(Product)</AssemblyTitle>
+    <RestoreAdditionalProjectSources>https://nuget.sp-tushonka.com/v3/index.json</RestoreAdditionalProjectSources>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BepInEx.Core" Version="5.*" />
-    <PackageReference Include="UnityEngine.Modules" Version="2022.3.43" IncludeAssets="compile" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.94" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="EscapeFromTushonka.GameLibs" Version="1.3.5.1-48982.8" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Modules" Version="5.0.0" IncludeAssets="compile" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="Assembly-CSharp" HintPath="..\References\Assembly-CSharp.dll" Private="false" />
-    <Reference Include="bsg.console.core" HintPath="..\References\bsg.console.core.dll" Private="false" />
-    <Reference Include="Comfort" HintPath="..\References\Comfort.dll" Private="false" />
     <Reference Include="Fika.Core" HintPath="..\References\Fika.Core.dll" Private="false" />
-    <Reference Include="Sirenix.Serialization" HintPath="..\References\Sirenix.Serialization.dll" Private="false" />
-    <Reference Include="spt-reflection" HintPath="..\References\spt-reflection.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\MagRetentionReload.Net\MagRetentionReload.Net.csproj" />
   </ItemGroup>
+
+  <Import Project="..\Stubs\MinRef.props" />
 </Project>

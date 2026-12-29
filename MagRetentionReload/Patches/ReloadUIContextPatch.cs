@@ -4,10 +4,11 @@ using EFT.Communications;
 using EFT.InventoryLogic;
 using EFT.UI;
 using HarmonyLib;
-using SPT.Reflection.Patching;
-using System.Collections.Generic;
+using SPTushonka.Reflection.Patching;
+using System;
 using System.Reflection;
-using Tosox.MagRetentionReload.Helpers;
+using Tosox.MagRetentionReload.Compatibility;
+using Tosox.MagRetentionReload.Retention;
 
 namespace Tosox.MagRetentionReload.Patches
 {
@@ -21,24 +22,27 @@ namespace Tosox.MagRetentionReload.Patches
             );
         }
 
+        // Low, so it runs after UI Fixes has set up its own reload
         [PatchPrefix]
+        [HarmonyPriority(Priority.Low)]
         public static bool Prefix(
             ItemUiContext __instance,
             Weapon weapon,
-            IEnumerable<CompoundItem> collections,
-            ItemController ____itemController,
-            Profile ____profile)
+            Il2CppSystem.Collections.Generic.IEnumerable<CompoundItem> collections)
         {
+            UiFixes.StopContextMenuReload();
+
             if (weapon.IsUnderBarrelDeviceActive || __instance.TryExamineMalfunction(weapon))
                 return true;
 
             // Only the local player reloads here, and out of raid there is only the profile
-            var profile = ____profile ?? GamePlayerOwner.MyPlayer?.Profile;
+            var profile = __instance._profile ?? GamePlayerOwner.MyPlayer?.Profile;
             if (!RetentionRules.IsAllowed(profile, weapon))
                 return true;
 
+            var itemController = __instance._itemController;
             var currentMagazine = weapon.GetCurrentMagazine();
-            if (currentMagazine == null || !____itemController.Examined(currentMagazine))
+            if (currentMagazine == null || !itemController.Examined(currentMagazine))
                 return true;
 
             var magazineSlot = weapon.GetMagazineSlot();
@@ -59,11 +63,11 @@ namespace Tosox.MagRetentionReload.Patches
                 return true;
 
             var swap = ItemManipulator.Swap(
-                currentMagazine, retainedAddress, foundMagazine, magazineSlot.CreateItemAddress(), ____itemController, true);
+                currentMagazine, retainedAddress, foundMagazine, magazineSlot.CreateItemAddress(), itemController, true);
             if (swap.Failed)
                 return true;
 
-            ____itemController.TryRunNetworkTransaction(swap, new Callback(result =>
+            itemController.TryRunNetworkTransaction(swap, new Action<IResult>(result =>
             {
                 if (result.Failed)
                     NotificationManager.DisplayWarningNotification(result.Error, ENotificationDurationType.Default);
