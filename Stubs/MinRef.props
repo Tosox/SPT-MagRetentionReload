@@ -9,15 +9,15 @@
 
   <!-- Every real assembly on disk: build against them, exactly as before. Any one missing: the stubs. -->
   <!-- A stub never belongs in the output (Private=false); everything else about a reference stays. -->
-  <ItemGroup Condition="!('$(MinRefUseReal)' == 'true' Or ('$(MinRefUseReal)' != 'false' And Exists(&apos;$(SPTPath)\BepInEx\plugins\Fika\Fika.Core.dll&apos;)))">
-    <None Remove="$(SPTPath)\BepInEx\plugins\Fika\Fika.Core.dll" />
-    <Content Remove="$(SPTPath)\BepInEx\plugins\Fika\Fika.Core.dll" />
+  <ItemGroup Condition="!('$(MinRefUseReal)' == 'true' Or ('$(MinRefUseReal)' != 'false' And Exists(&apos;$(MSBuildThisFileDirectory)../References/Fika.Core.dll&apos;)))">
+    <None Remove="$(MSBuildThisFileDirectory)../References/Fika.Core.dll" />
+    <Content Remove="$(MSBuildThisFileDirectory)../References/Fika.Core.dll" />
     <Reference Update="Fika.Core" HintPath="$(MSBuildThisFileDirectory)Fika.Core.dll" Private="false" />
   </ItemGroup>
 
   <!-- Set MinRefAutoRegenerate=false to stop it. A failure here is a warning, never a broken build. -->
   <Target Name="MinRefRegenerate" AfterTargets="Build"
-          Condition="('$(MinRefUseReal)' == 'true' Or ('$(MinRefUseReal)' != 'false' And Exists(&apos;$(SPTPath)\BepInEx\plugins\Fika\Fika.Core.dll&apos;))) And '$(Configuration)' == 'Release' And '$(MinRefAutoRegenerate)' != 'false'">
+          Condition="('$(MinRefUseReal)' == 'true' Or ('$(MinRefUseReal)' != 'false' And Exists(&apos;$(MSBuildThisFileDirectory)../References/Fika.Core.dll&apos;))) And '$(Configuration)' == 'Release' And '$(MinRefAutoRegenerate)' != 'false'">
     <Exec Command="dotnet minref regenerate &quot;$(MSBuildThisFileDirectory).&quot;" ContinueOnError="true" StandardOutputImportance="low" />
   </Target>
 

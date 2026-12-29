@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="Fika.Core" HintPath="$(SPTPath)\BepInEx\plugins\Fika\Fika.Core.dll" Private="false" />
+    <Reference Include="Fika.Core" HintPath="..\References\Fika.Core.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
