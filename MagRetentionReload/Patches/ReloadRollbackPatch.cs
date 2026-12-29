@@ -2,7 +2,7 @@ using EFT;
 using HarmonyLib;
 using SPTushonka.Reflection.Patching;
 using System.Reflection;
-using Tosox.MagRetentionReload.State;
+using Tosox.MagRetentionReload.Retention;
 
 namespace Tosox.MagRetentionReload.Patches
 {

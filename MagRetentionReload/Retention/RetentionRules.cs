@@ -1,9 +1,9 @@
 ﻿using EFT;
 using EFT.InventoryLogic;
 using Tosox.MagRetentionReload.Configuration;
-using Tosox.MagRetentionReload.Sync;
+using Tosox.MagRetentionReload.Helpers;
 
-namespace Tosox.MagRetentionReload.Helpers
+namespace Tosox.MagRetentionReload.Retention
 {
     internal static class RetentionRules
     {

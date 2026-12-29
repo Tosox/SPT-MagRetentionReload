@@ -6,8 +6,7 @@ using SPTushonka.Reflection.Patching;
 using System.Collections.Generic;
 using System.Reflection;
 using Tosox.MagRetentionReload.Helpers;
-using Tosox.MagRetentionReload.State;
-using Tosox.MagRetentionReload.Sync;
+using Tosox.MagRetentionReload.Retention;
 
 namespace Tosox.MagRetentionReload.Patches
 {

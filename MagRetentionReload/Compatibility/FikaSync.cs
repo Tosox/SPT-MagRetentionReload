@@ -7,9 +7,9 @@ using Fika.Core.Networking.LiteNetLib;
 using System;
 using System.Runtime.CompilerServices;
 using Tosox.MagRetentionReload.Net;
-using Tosox.MagRetentionReload.Sync;
+using Tosox.MagRetentionReload.Retention;
 
-namespace Tosox.MagRetentionReload.Fika
+namespace Tosox.MagRetentionReload.Compatibility
 {
     internal static class FikaSync
     {

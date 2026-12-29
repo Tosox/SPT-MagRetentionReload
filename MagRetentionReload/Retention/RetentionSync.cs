@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Tosox.MagRetentionReload.Sync
+namespace Tosox.MagRetentionReload.Retention
 {
     internal static class RetentionSync
     {

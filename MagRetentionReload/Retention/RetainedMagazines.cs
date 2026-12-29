@@ -2,7 +2,7 @@ using EFT;
 using EFT.InventoryLogic;
 using System.Collections.Generic;
 
-namespace Tosox.MagRetentionReload.State
+namespace Tosox.MagRetentionReload.Retention
 {
     internal static class RetainedMagazines
     {

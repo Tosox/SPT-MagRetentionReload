@@ -5,7 +5,7 @@ using EFT.UI;
 using SPTushonka.Reflection.Commands;
 using System.Linq;
 
-namespace Tosox.MagRetentionReload.Commands
+namespace Tosox.MagRetentionReload.Helpers
 {
     public class DebugCommands
     {

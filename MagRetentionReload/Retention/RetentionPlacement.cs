@@ -1,11 +1,10 @@
-using Diz.LanguageExtensions;
 using EFT.InventoryLogic;
 using SPTushonka.Reflection.Il2Cpp;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
-namespace Tosox.MagRetentionReload.Helpers
+namespace Tosox.MagRetentionReload.Retention
 {
     internal static class RetentionPlacement
     {

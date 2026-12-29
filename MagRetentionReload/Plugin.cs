@@ -2,10 +2,9 @@
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using SPTushonka.Reflection.Commands;
-using Tosox.MagRetentionReload.Commands;
 using Tosox.MagRetentionReload.Compatibility;
 using Tosox.MagRetentionReload.Configuration;
-using Tosox.MagRetentionReload.Fika;
+using Tosox.MagRetentionReload.Helpers;
 using Tosox.MagRetentionReload.Patches;
 
 namespace Tosox.MagRetentionReload
