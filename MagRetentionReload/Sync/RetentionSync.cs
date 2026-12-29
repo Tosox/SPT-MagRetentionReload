@@ -6,7 +6,7 @@ namespace Tosox.MagRetentionReload.Sync
     internal static class RetentionSync
     {
         // One reload in flight per player, so a newer announcement replaces the older one
-        private static readonly Dictionary<string, string> Announcements = new Dictionary<string, string>();
+        private static readonly Dictionary<string, string> Announcements = [];
 
         // Null without Fika, which keeps the reload patches free of Fika types
         internal static Action<string, string> RetentionAnnouncer { get; set; }

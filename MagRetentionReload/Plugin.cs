@@ -1,7 +1,7 @@
 ﻿using BepInEx;
-using BepInEx.Bootstrap;
 using BepInEx.Logging;
-using EFT.UI;
+using BepInEx.Unity.IL2CPP;
+using SPTushonka.Reflection.Commands;
 using Tosox.MagRetentionReload.Commands;
 using Tosox.MagRetentionReload.Compatibility;
 using Tosox.MagRetentionReload.Configuration;
@@ -10,36 +10,36 @@ using Tosox.MagRetentionReload.Patches;
 
 namespace Tosox.MagRetentionReload
 {
-    [BepInPlugin(ModInfo.Guid, ModInfo.Name, ModInfo.Version)]
-    [BepInDependency(FikaGuid, BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInDependency(UiFixesGuid, BepInDependency.DependencyFlags.SoftDependency)]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin(ModInfo.ModGuid, ModInfo.Name, ModInfo.Version)]
+    [BepInDependency("com.fika.core", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.tyfon.uifixes", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.sptushonka.core", "~5.0.0")]
+    public class Plugin : BasePlugin
     {
-        private const string FikaGuid = "com.fika.core";
-        private const string UiFixesGuid = "com.tyfon.uifixes";
+        internal static new ManualLogSource Log { get; private set; }
 
-        internal static ManualLogSource Log { get; private set; }
-
-        internal void Awake()
+        public override void Load()
         {
-            Log = Logger;
+            Log = base.Log;
             Settings.Init(Config);
 
-            ConsoleScreen.Processor.RegisterCommandGroup<DebugCommands>();
+            ConsoleCommandRegistry.RegisterCommandGroup<DebugCommands>();
 
             new ReloadRunPatch().Enable();
             new ReloadDropModPatch().Enable();
             new ReloadRaiseEventsPatch().Enable();
             new ReloadRollbackPatch().Enable();
             new ReloadUIContextPatch().Enable();
+            new GameWorldDisposePatch().Enable();
 
-            if (Chainloader.PluginInfos.ContainsKey(FikaGuid))
+            var plugins = IL2CPPChainloader.Instance.Plugins;
+            if (plugins.ContainsKey("com.fika.core"))
                 FikaSync.Init();
 
-            if (Chainloader.PluginInfos.TryGetValue(UiFixesGuid, out var uiFixes))
+            if (plugins.TryGetValue("com.tyfon.uifixes", out var uiFixes))
                 UiFixes.Init(uiFixes);
 
-            Logger.LogInfo("Plugin loaded successfully");
+            Log.LogInfo("Plugin loaded successfully");
         }
     }
 }

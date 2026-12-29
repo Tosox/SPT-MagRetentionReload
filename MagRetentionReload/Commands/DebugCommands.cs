@@ -1,8 +1,8 @@
 ﻿using Comfort.Common;
 using EFT;
-using EFT.Console.Core;
 using EFT.InventoryLogic;
 using EFT.UI;
+using SPTushonka.Reflection.Commands;
 using System.Linq;
 
 namespace Tosox.MagRetentionReload.Commands
@@ -11,7 +11,7 @@ namespace Tosox.MagRetentionReload.Commands
     {
         private const int MaxMasteryLevel = 2;
 
-        [ConsoleCommand("masterweapon", "", null, "Sets the mastering of the weapon in hands", new string[] {})]
+        [ConsoleCommand("masterweapon", "", null, "Sets the mastering of the weapon in hands", null)]
         public static void MasterWeapon(
             [ConsoleArgument("2", "0..2 - mastering level")] int level)
         {
@@ -22,7 +22,7 @@ namespace Tosox.MagRetentionReload.Commands
             }
 
             var player = Singleton<GameWorld>.Instance?.MainPlayer;
-            if (player == null || !(player.HandsController?.Item is Weapon weapon))
+            if (player == null || player.HandsController?.Item is not Weapon weapon)
             {
                 ConsoleScreen.LogError("No weapon in hands");
                 return;

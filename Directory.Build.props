@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <Product>Mag Retention Reload</Product>
+    <Version>1.4.0</Version>
+    <Authors>Tosox</Authors>
+    <Company>https://github.com/Tosox/SPT-MagRetentionReload</Company>
+    <Copyright>Copyright © Tosox 2026</Copyright>
+    <ModFolder>Tosox.MagRetentionReload</ModFolder>
+    <ModGuid>de.tosox.magretentionreload</ModGuid>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+  </PropertyGroup>
+  <Import Project="Directory.Build.local.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')" />
+</Project>

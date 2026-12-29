@@ -2,53 +2,72 @@ name: Create Release
 
 on:
   workflow_dispatch:
-    inputs:
-      build-ver:
-        description: Build version
-        required: true
-        default: v0.0.0
-        
-env:
-  PLUGIN_NAME: Tosox.MagRetentionReload
 
 jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.read.outputs.name }}
+      version: ${{ steps.read.outputs.version }}
+      changelog: ${{ steps.read.outputs.changelog }}
+    env:
+      DOTNET_NOLOGO: true
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v7
+
+    - name: Read Mod Metadata
+      id: read
+      run: |
+        props=$(dotnet msbuild Directory.Build.props -getProperty:ModFolder -getProperty:Version)
+        name=$(jq -r .Properties.ModFolder <<< "$props")
+        version=$(jq -r .Properties.Version <<< "$props")
+        if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+          echo "::error::Tag v$version already exists - bump <Version> in Directory.Build.props"
+          exit 1
+        fi
+        changelog=$(awk -v heading="## v$version" '{ sub(/\r$/, "") } $0 == heading { found = 1; next } /^## / { found = 0 } found' CHANGELOG.md)
+        if [ -z "$(tr -d '[:space:]' <<< "$changelog")" ]; then
+          echo "::error::No '## v$version' section in CHANGELOG.md - add the release notes first"
+          exit 1
+        fi
+        echo "name=$name" >> "$GITHUB_OUTPUT"
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+        {
+          echo "changelog<<CHANGELOG_EOF"
+          echo "$changelog"
+          echo "CHANGELOG_EOF"
+        } >> "$GITHUB_OUTPUT"
+
   build:
+    needs: metadata
     uses: ./.github/workflows/build.yml
 
   release:
     runs-on: ubuntu-latest
+    needs: [ metadata, build ]
     permissions:
       contents: write
-    needs:
-      - build
+    env:
+      TAG: v${{ needs.metadata.outputs.version }}
+      ZIP_NAME: ${{ needs.metadata.outputs.name }}-v${{ needs.metadata.outputs.version }}.zip
 
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
-
     - name: Download Build Artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
-        name: SPT-MagRetentionReload
-        path: artifact
+        name: dist
+        path: dist
 
     - name: Create Release Zip
-      run: |
-        mkdir -p release/BepInEx/plugins
-        cp -a artifact/*.dll release/BepInEx/plugins/
-        cd release
-        zip -r ../${{ env.PLUGIN_NAME }}-${{ github.event.inputs.build-ver }}.zip .
-        cd ..
+      run: cd dist && zip -r "../$ZIP_NAME" .
 
     - name: Create GitHub Release
-      uses: softprops/action-gh-release@v2
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      uses: softprops/action-gh-release@v3
       with:
-        tag_name: ${{ github.event.inputs.build-ver }}
-        name: ${{ github.event.inputs.build-ver }}
-        files: |
-          ${{ env.PLUGIN_NAME }}-${{ github.event.inputs.build-ver }}.zip
-        draft: false
-        prerelease: false
+        tag_name: ${{ env.TAG }}
+        target_commitish: ${{ github.sha }}
+        name: ${{ env.TAG }}
+        body: ${{ needs.metadata.outputs.changelog }}
+        files: ${{ env.ZIP_NAME }}
         make_latest: true

@@ -1,0 +1,8 @@
+<Project>
+  <!-- Copy to Directory.Build.local.props and set your SPT install folder.
+       "dotnet build -t:Deploy" or the "Deploy to SPT" launch profile then copies client mods to BepInEx\plugins\<ModFolder>
+       and server mods to SPT_Runtime\user\mods\<ModFolder>. -->
+  <PropertyGroup>
+    <SPTPath>C:\SPT</SPTPath>
+  </PropertyGroup>
+</Project>

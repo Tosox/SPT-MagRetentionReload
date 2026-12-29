@@ -1,4 +1,4 @@
-name: MSBuild
+name: Build
 
 on:
   push:
@@ -7,37 +7,30 @@ on:
     branches: [ "master" ]
   workflow_call:
 
-env:
-  SOLUTION_FILE_PATH: .
-  BUILD_CONFIGURATION: Release
-  BUILD_PLATFORM: Any CPU
-
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
     steps:
     - name: Checkout Repository
-      uses: actions/checkout@v4
-      
-    - name: Add MSBuild to PATH
-      uses: microsoft/setup-msbuild@v2
+      uses: actions/checkout@v7
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
       with:
-        msbuild-architecture: x64
-        
-    - name: Restore NuGet packages
-      working-directory: ${{ env.GITHUB_WORKSPACE }}
-      run: msbuild /t:Restore /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:Platform="${{ env.BUILD_PLATFORM }}" ${{ env.SOLUTION_FILE_PATH }}
+        dotnet-version: 10.x
 
     - name: Build Solution
-      working-directory: ${{ env.GITHUB_WORKSPACE }}
-      run: msbuild /m /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:Platform="${{ env.BUILD_PLATFORM }}" ${{ env.SOLUTION_FILE_PATH }}
+      run: dotnet build -c Release
 
     - name: Archive Build Artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
-        name: SPT-MagRetentionReload
-        path: MagRetentionReload/bin/${{ env.BUILD_CONFIGURATION }}/*
+        name: dist
+        path: dist/
+        if-no-files-found: error
         retention-days: 1
